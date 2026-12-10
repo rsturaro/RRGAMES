@@ -419,6 +419,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .step h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; margin: 16px 0 6px; }
 .step p { color: var(--muted); font-size: .94rem; }
 
+/* ---------- Vitrine de impressões ---------- */
+.prints-showcase { margin-top: 90px; --per: 3; --gap: 18px; }
+.prints-viewport { overflow: hidden; border-radius: var(--radius); }
+.prints-track { display: flex; gap: var(--gap); transition: transform .8s var(--ease); will-change: transform; }
+.print-card { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); margin: 0; padding: 10px; overflow: hidden; }
+.print-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius) - 8px); }
+.print-card figcaption { font-family: var(--font-display); font-size: 1.2rem; padding: 12px 6px 4px; }
+.prints-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.prints-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.3); cursor: pointer; transition: width .3s var(--ease), background .3s; }
+.prints-dots button.active { width: 28px; background: var(--yellow); }
+@media (max-width: 900px) { .prints-showcase { --per: 2; } }
+@media (max-width: 560px) { .prints-showcase { --per: 1; margin-top: 60px; } }
+
 /* ---------- Campo de texto (observações do pedido) ---------- */
 .field { position: relative; display: block; }
 .field input, .field textarea {
