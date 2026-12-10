@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RR Games | Consoles retrô e impressão 3D</title>
+  <meta name="description" content="RR Games: Atari, Super Nintendo, Nintendo 64, PS1, PS2, PS3 e Xbox 360 recondicionados sob cotação e impressão 3D de personagens de games, filmes e séries.">
+  <meta name="theme-color" content="#0b0714">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fundo animado -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b-red"></span>
+    <span class="blob b-green"></span>
+    <span class="blob b-blue"></span>
+    <span class="blob b-yellow"></span>
+  </div>
+  <canvas id="pixels" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <img src="assets/logo-rrgames.png" alt="RR Games">
+      <div class="loader-bar"><span></span></div>
+      <p class="pixel-font">PRESS START</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav glass" id="nav">
+    <a href="#inicio" class="nav-logo" aria-label="RR Games, início">
+      <img src="assets/logo-rrgames.png" alt="RR Games">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#loja">Consoles</a>
+      <a href="#impressao3d">Impressão 3D</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO / BANNER -->
+  <section class="hero" id="inicio">
+    <div class="worlds" id="worlds">
+      <article class="world active" tabindex="0" style="--img:url(assets/banners/gta6.jpg);--pos:50% 42%">
+        <div class="world-inner"></div>
+        <div class="world-label"><strong>GTA VI</strong></div>
+      </article>
+      <article class="world" tabindex="0" style="--img:url(assets/banners/zelda.jpg);--pos:50% 45%">
+        <div class="world-inner"></div>
+        <div class="world-label"><strong>Zelda</strong></div>
+      </article>
+      <article class="world" tabindex="0" style="--img:url(assets/banners/tlou.jpg);--pos:50% 35%">
+        <div class="world-inner"></div>
+        <div class="world-label"><strong>The Last of Us</strong></div>
+      </article>
+      <article class="world" tabindex="0" style="--img:url(assets/banners/mario.jpg);--pos:50% 45%">
+        <div class="world-inner"></div>
+        <div class="world-label"><strong>Mario</strong></div>
+      </article>
+      <article class="world" tabindex="0" style="--img:url(assets/banners/cod.jpg);--pos:50% 40%">
+        <div class="world-inner"></div>
+        <div class="world-label"><strong>Call of Duty</strong></div>
+      </article>
+    </div>
+
+    <div class="hero-content glass reveal">
+      <span class="tag pixel-font">ENTREGAMOS A NOSTALGIA</span>
+      <h1 class="hero-title">
+        <span class="line">Do Atari</span>
+        <span class="line">ao Xbox 360.</span>
+        <span class="line accent">E o que não existe,<br>a gente imprime.</span>
+      </h1>
+      <div class="hero-side">
+        <p>Consoles recondicionados, do Atari ao Xbox 360, com o kit que você montar. E personagens impressos em 3D do jeito que você pedir.</p>
+        <div class="hero-brands">
+          <img src="assets/logos/atari-white.png" alt="Atari">
+          <img src="assets/logos/nintendo-white.png" alt="Nintendo">
+          <img src="assets/logos/playstation-white.png" alt="PlayStation">
+          <img src="assets/logos/xbox-white.png" alt="Xbox">
+        </div>
+        <div class="hero-btns">
+          <a href="#loja" class="btn btn-primary magnetic">Ver consoles</a>
+          <a href="#impressao3d" class="btn btn-glass magnetic">Quero uma impressão 3D</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="world-dots" id="worldDots" aria-label="Trocar mundo do banner"></div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="section" id="categorias">
+    <div class="section-head reveal">
+      <span class="tag pixel-font">SELECIONE SEU MODO</span>
+      <h2>Escolha por onde começar</h2>
+    </div>
+    <div class="cat-grid">
+      <a href="#loja" class="cat-card glass tilt reveal" data-filter="atari">
+        <div class="brand-stage orange"><img src="assets/logos/atari-white.png" alt="Atari"></div>
+        <h3>Atari</h3>
+        <p>Atari 2600 nos modelos Madeira, Vader e Jr.</p>
+        <span class="cat-arrow">→</span>
+      </a>
+      <a href="#loja" class="cat-card glass tilt reveal" data-filter="nintendo">
+        <div class="brand-stage red"><img src="assets/logos/nintendo-white.png" alt="Nintendo"></div>
+        <h3>Nintendo</h3>
+        <p>Super Nintendo Baby, Super Nintendo FAT e Nintendo 64.</p>
+        <span class="cat-arrow">→</span>
+      </a>
+      <a href="#loja" class="cat-card glass tilt reveal" data-filter="playstation">
+        <div class="brand-stage blue"><img src="assets/logos/playstation-white.png" alt="PlayStation"></div>
+        <h3>PlayStation</h3>
+        <p>PS1 Fat e PSone, PS2 FAT desbloqueado e PS3 em três modelos.</p>
+        <span class="cat-arrow">→</span>
+      </a>
+      <a href="#loja" class="cat-card glass tilt reveal" data-filter="xbox">
+        <div class="brand-stage green"><img src="assets/logos/xbox-white.png" alt="Xbox"></div>
+        <h3>Xbox</h3>
+        <p>Xbox 360 do Fat ao Super Slim, você escolhe o modelo.</p>
+        <span class="cat-arrow">→</span>
+      </a>
+      <a href="#impressao3d" class="cat-card glass tilt reveal featured">
+        <div class="brand-stage yellow"><div class="blur-icon yellow"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div></div>
+        <h3>Impressão 3D</h3>
+        <p>Personagens de games, filmes e séries. Ou aquela ideia que só você teve.</p>
+        <span class="cat-arrow">→</span>
+        <span class="badge">Nosso diferencial</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+  <section class="section" id="loja">
+    <div class="section-head reveal">
+      <span class="tag pixel-font">INVENTÁRIO</span>
+      <h2>Consoles à venda</h2>
+      <p>O valor depende dos itens do kit, por isso tudo aqui é sob cotação. Monte seu pedido com o + e envie pelo WhatsApp: a gente responde com o valor.</p>
+    </div>
+    <ol class="quote-steps reveal">
+      <li><b>1</b> Escolha console e modelo</li>
+      <li><b>2</b> Toque no + para montar o pedido</li>
+      <li><b>3</b> Envie pelo WhatsApp e receba a cotação</li>
+    </ol>
+    <div class="shop-bar reveal">
+      <div class="filters glass" id="filters">
+        <button class="filter active" data-filter="all">Todos</button>
+        <button class="filter logo-filter" data-filter="atari" aria-label="Atari"><img class="lw" src="assets/logos/atari-white.png" alt=""><img class="lc" src="assets/logos/atari.png" alt=""></button>
+        <button class="filter logo-filter" data-filter="nintendo" aria-label="Nintendo"><img class="lw" src="assets/logos/nintendo-white.png" alt=""><img class="lc" src="assets/logos/nintendo.png" alt=""></button>
+        <button class="filter logo-filter" data-filter="playstation" aria-label="PlayStation"><img class="lw" src="assets/logos/playstation-white.png" alt=""><img class="lc" src="assets/logos/playstation.png" alt=""></button>
+        <button class="filter logo-filter" data-filter="xbox" aria-label="Xbox"><img class="lw" src="assets/logos/xbox-white.png" alt=""><img class="lc" src="assets/logos/xbox.png" alt=""></button>
+      </div>
+    </div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <!-- IMPRESSÃO 3D -->
+  <section class="section print-section" id="impressao3d">
+    <div class="print-grid">
+      <div class="print-visual reveal">
+        <div class="printer glass">
+          <div class="printer-frame">
+            <div class="gantry"><div class="nozzle"><span></span></div></div>
+            <div class="build">
+              <svg class="figure" viewBox="0 0 200 260">
+                <defs>
+                  <linearGradient id="figGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffde59"/>
+                    <stop offset=".35" stop-color="#ff3131"/>
+                    <stop offset=".7" stop-color="#38b6ff"/>
+                    <stop offset="1" stop-color="#00bf63"/>
+                  </linearGradient>
+                  <pattern id="layers" width="200" height="4" patternUnits="userSpaceOnUse"><rect width="200" height="2" fill="rgba(0,0,0,.18)"/></pattern>
+                </defs>
+                <g>
+                  <ellipse cx="100" cy="250" rx="70" ry="10"/>
+                  <rect x="40" y="232" width="120" height="18" rx="6"/>
+                  <path d="M78 232 70 170h24l6 30 6-30h24l-8 62z"/>
+                  <path d="M62 112c0-16 14-26 38-26s38 10 38 26l-4 62H66z"/>
+                  <path d="M62 118 34 160l12 8 24-30zM138 118l28 42-12 8-24-30z"/>
+                  <circle cx="100" cy="58" r="34"/>
+                  <path d="M66 50c4-24 20-36 34-36s30 12 34 36c-12-10-22-12-34-12s-22 2-34 12z"/>
+                  <path d="M150 168l20-66 8 2-18 66z"/>
+                </g>
+              </svg>
+            </div>
+            <div class="bed"></div>
+          </div>
+          <div class="printer-status pixel-font"><span id="printPct">0%</span> IMPRIMINDO CAMADA <span id="printLayer">0</span></div>
+        </div>
+        <div class="float-chip glass chip-a">🎮 Games</div>
+        <div class="float-chip glass chip-b">🎬 Filmes</div>
+        <div class="float-chip glass chip-c">📺 Séries</div>
+      </div>
+
+      <div class="print-copy">
+        <div class="section-head left reveal">
+          <span class="tag pixel-font">NOSSO DIFERENCIAL</span>
+          <h2>Seu personagem favorito, em cima da sua mesa</h2>
+          <p>A gente imprime em 3D o herói do seu jogo, o vilão daquele filme, o mascote da série que você maratonou. Também fazemos objetos úteis e qualquer peça que você trouxer como ideia.</p>
+        </div>
+        <ul class="print-types">
+          <li class="glass reveal"><div class="blur-icon red sm"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/></svg></div><div><strong>Personagens de games</strong><span>Action figures, bustos e miniaturas</span></div></li>
+          <li class="glass reveal"><div class="blur-icon blue sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><div><strong>Filmes e séries</strong><span>Colecionáveis e réplicas de objetos de cena</span></div></li>
+          <li class="glass reveal"><div class="blur-icon green sm"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><strong>Objetos</strong><span>Suportes de controle, organizadores, peças de reposição</span></div></li>
+          <li class="glass reveal"><div class="blur-icon yellow sm"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><div><strong>Pedidos personalizados</strong><span>Mande uma foto ou referência e a gente modela</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step glass reveal"><span class="step-n">01</span><h4>Mande a ideia</h4><p>Foto, print, link ou rabisco. Diga o tamanho que imagina.</p></div>
+      <div class="step glass reveal"><span class="step-n">02</span><h4>Orçamento</h4><p>Respondemos com valor e prazo antes de qualquer impressão.</p></div>
+      <div class="step glass reveal"><span class="step-n">03</span><h4>Impressão</h4><p>A peça é construída camada por camada.</p></div>
+      <div class="step glass reveal"><span class="step-n">04</span><h4>Na sua mão</h4><p>Acabamento conferido e entrega combinada com você.</p></div>
+    </div>
+  </section>
+
+  <!-- SOBRE + INSTAGRAM -->
+  <section class="section" id="sobre">
+    <div class="about glass reveal">
+      <div class="about-copy">
+        <span class="tag pixel-font">PRESS START</span>
+        <h2>Quem é a RR Games?</h2>
+        <p>Entregamos a nostalgia. Trabalhamos com relíquias recondicionadas e impressão 3D. E todo mês tem rifa: acompanhe no Instagram para não perder.</p>
+        <blockquote>"Gráficos mudam, histórias ficam. Nosso objetivo é conectar você à sua próxima memória favorita."</blockquote>
+      </div>
+      <div class="insta">
+        <a href="https://www.instagram.com/rr.gamesbr" target="_blank" rel="noopener" class="insta-post"><img src="assets/produtos/insta-n64.png" alt="Post da RR Games sobre Nintendo 64" loading="lazy"></a>
+        <a href="https://www.instagram.com/rr.gamesbr" target="_blank" rel="noopener" class="insta-post"><img src="assets/produtos/insta-ps2.png" alt="Post da RR Games sobre PlayStation 2" loading="lazy"></a>
+        <a href="https://www.instagram.com/rr.gamesbr" target="_blank" rel="noopener" class="insta-post"><img src="assets/produtos/insta-xbox.png" alt="Post da RR Games sobre Xbox" loading="lazy"></a>
+        <a href="https://www.instagram.com/rr.gamesbr" target="_blank" rel="noopener" class="insta-follow">Seguir <b>@rr.gamesbr</b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="duvidas">
+    <div class="section-head reveal">
+      <span class="tag pixel-font">AJUDA</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="glass reveal"><summary>Por que o site não mostra preços?</summary><p>Porque o valor muda conforme o kit: quantos controles, quais jogos, memory card e outros itens. Monte o pedido aqui, escreva o que quer nas observações e a gente responde no WhatsApp com a cotação.</p></details>
+      <details class="glass reveal"><summary>Quais as formas de pagamento?</summary><p>Pix com 5% de desconto ou cartão de crédito parcelado. O pagamento é combinado pelo WhatsApp depois da cotação.</p></details>
+      <details class="glass reveal"><summary>Os consoles são originais?</summary><p>Sim. São consoles originais recondicionados. Na página de cada um você vê exatamente o que vem junto.</p></details>
+      <details class="glass reveal"><summary>O que é o PS2 desbloqueado com OPL?</summary><p>OPL (Open PS2 Loader) é um programa que roda jogos direto de um pendrive ou HD. O nosso PS2 FAT já vem com 10 jogos à sua escolha e o leitor de disco funcionando.</p></details>
+      <details class="glass reveal"><summary>Como funcionam as rifas?</summary><p>Todo mês tem rifa nova. Os detalhes saem no nosso Instagram, @rr.gamesbr.</p></details>
+      <details class="glass reveal"><summary>Quanto tempo demora uma impressão 3D?</summary><p>Depende do tamanho e do nível de detalhe. Uma miniatura sai bem mais rápido que um busto de 30 cm. O prazo exato vem junto com o orçamento.</p></details>
+      <details class="glass reveal"><summary>Posso mandar só uma foto do personagem?</summary><p>Pode. Uma imagem de referência já basta para começarmos. Se tiver o arquivo 3D (STL), melhor ainda.</p></details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contato">
+    <div class="footer-inner glass">
+      <div class="footer-brand">
+        <img src="assets/logo-rrgames.png" alt="RR Games">
+        <p>Consoles recondicionados e impressão 3D.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="social" data-wa aria-label="WhatsApp">
+          <div class="blur-icon green sm"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/rr.gamesbr" target="_blank" rel="noopener" class="social" aria-label="Instagram">
+          <div class="blur-icon red sm"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></div>
+          @rr.gamesbr
+        </a>
+        <a href="https://www.tiktok.com/@rr.gamesbr" target="_blank" rel="noopener" class="social" aria-label="TikTok">
+          <div class="blur-icon blue sm"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></div>
+          TikTok
+        </a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> RR Games. Todos os direitos reservados. As marcas citadas pertencem aos seus donos.</p>
+  </footer>
+
+  <!-- CARRINHO -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart glass" id="cart" aria-label="Carrinho">
+    <div class="cart-head">
+      <div><h3>Pedido de cotação</h3><small id="cartSummary" class="cart-summary"></small></div>
+      <button class="icon-btn" id="cartClose" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-foot">
+      <label class="field cart-notes"><textarea id="cartNotes" rows="3" placeholder=" "></textarea><span>Observações (ex.: quero 2 controles e jogos)</span></label>
+      <p class="cart-hint">O valor depende dos itens. Respondemos com a cotação pelo WhatsApp.</p>
+      <button class="btn btn-primary full" id="checkout">Enviar pedido pelo WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- DETALHE DO CONSOLE -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box glass">
+      <button class="icon-btn modal-close" data-close aria-label="Fechar">✕</button>
+      <div class="m-gallery">
+        <div class="m-stage" id="mStage">
+          <button class="m-arrow prev" id="mPrev" aria-label="Foto anterior">‹</button>
+          <div class="m-track" id="mTrack"></div>
+          <button class="m-arrow next" id="mNext" aria-label="Próxima foto">›</button>
+        </div>
+        <div class="m-thumbs" id="mThumbs"></div>
+      </div>
+      <div class="m-info">
+        <img class="m-brand" id="mBrand" src="" alt="">
+        <h3 id="mTitle"></h3>
+        <div class="m-models" id="mModels"></div>
+        <div class="m-price" id="mPrice"></div>
+        <ul class="m-items" id="mItems"></ul>
+        <div class="m-pay">
+          <h4>Formas de pagamento</h4>
+          <span><b>◆</b> Pix (5% OFF)</span>
+          <span><b>▭</b> Cartão de crédito parcelado</span>
+        </div>
+        <div class="m-actions" id="mActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="wa-float" data-wa="Olá, RR Games!" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" fill="currentColor"/></svg>
+  </a>
+
+  <div class="toast glass" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
