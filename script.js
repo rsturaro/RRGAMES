@@ -462,6 +462,48 @@ new IntersectionObserver((en) => {
   }
 }, { threshold: 0.2 }).observe($(".printer"));
 
+/* ---------- Vitrine de impressões (avança sozinha a cada 2,5 s) ---------- */
+(function printsCarousel() {
+  const track = $("#printsTrack"), viewport = $("#printsViewport"), dotsEl = $("#printsDots");
+  if (!track) return;
+  const cards = $$(".print-card", track);
+  let idx = 0, timer = null;
+  const perView = () => parseInt(getComputedStyle(track.parentElement.parentElement).getPropertyValue("--per"), 10) || 1;
+  const stops = () => Math.max(1, cards.length - perView() + 1);
+
+  function renderDots() {
+    dotsEl.innerHTML = "";
+    for (let i = 0; i < stops(); i++) {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Ir para a peça " + (i + 1));
+      b.addEventListener("click", () => { go(i); restart(); });
+      dotsEl.appendChild(b);
+    }
+  }
+  function go(i) {
+    const n = stops();
+    idx = ((i % n) + n) % n;
+    track.style.transform = `translateX(${cards[0].offsetLeft - cards[idx].offsetLeft}px)`;
+    $$("button", dotsEl).forEach((b, j) => b.classList.toggle("active", j === idx));
+  }
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 2500);
+  }
+
+  viewport.addEventListener("mouseenter", () => clearInterval(timer));
+  viewport.addEventListener("mouseleave", restart);
+  let lastStops = stops();
+  addEventListener("resize", () => {
+    if (stops() !== lastStops) { lastStops = stops(); renderDots(); }
+    go(idx);
+  });
+
+  renderDots();
+  go(0);
+  restart();
+})();
+
 $$("[data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa || "Olá, RR Games!"); a.target = "_blank"; a.rel = "noopener"; });
 
 /* ---------- Reveal ao rolar ---------- */
